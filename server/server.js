@@ -17,7 +17,7 @@ let tick = 0;
 io.on("connection", (client) => {
   //2. every second, send a 'cpu' event to client
   setInterval(() => {
-    console.log("setInterval is running");
+    console.log("setInterval is running ");
     os.cpuUsage((cpuPercent) => {
       client.emit("cpu", {
         name: tick++,

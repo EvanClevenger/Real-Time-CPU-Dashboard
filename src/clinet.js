@@ -11,6 +11,7 @@ import {
   YAxis,
   Tooltip,
 } from "recharts";
+import "./style.css";
 
 //connect to socket server
 const socket = io("http://localhost:3000", {
@@ -29,13 +30,15 @@ const App = ({}) => {
 
   //2. render line chart using the state
   return (
-    <div>
-      <h1> Check Your Real Time CPU Usage</h1>
-      <LineChart width={500} height={300} data={data}>
-        <XAxis dataKey="name" />
-        <YAxis />
-        <Line dataKey="value" />
-      </LineChart>
+    <div className="graph-container">
+      <h1 className="title"> Check Your Real Time CPU Usage</h1>
+      <div className="graph">
+        <LineChart width={600} height={600} data={data}>
+          <XAxis dataKey="name" />
+          <YAxis />
+          <Line dataKey="value" />
+        </LineChart>
+      </div>
     </div>
   );
 };
